@@ -1,0 +1,25 @@
+# Azure environment files (contain real credentials)
+.env.azure
+.env.azure.local
+
+# Azure CLI local state
+.azure/
+
+# Terraform state (if ever used)
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Azure Functions local settings
+local.settings.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node.js
+node_modules/
+
+# macOS
+.DS_Store

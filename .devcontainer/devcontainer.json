@@ -1,0 +1,52 @@
+{
+  "name": "Azure Cloud Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "configureZshCompletions": false,
+      "installOhMyZsh": false,
+      "upgradePackages": true
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-azureresourcegroups",
+        "ms-azuretools.vscode-azurefunctions",
+        "ms-vscode.azure-account",
+        "ms-azuretools.vscode-bicep",
+        "ms-python.python",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-node-azure-pack"
+      ]
+    }
+  },
+
+  "containerEnv": {
+    "AZURE_SUBSCRIPTION_ID": "[YOUR SUBSCRIPTION ID]",
+    "AZURE_RESOURCE_GROUP": "[YOUR RG NAME]",
+    "AZURE_LOCATION": "[YOUR REGION]",
+    "AZURE_SQL_SERVER": "[YOUR SQL SERVER NAME]",
+    "AZURE_SQL_POOL": "[YOUR POOL NAME]",
+    "AZURE_COSMOS_ACCOUNT": "[YOUR COSMOS ACCOUNT NAME]"
+  },
+
+  "postCreateCommand": "az bicep install && az version && echo 'Codespace ready'",
+
+  "remoteUser": "vscode"
+}

@@ -1,0 +1,25 @@
+{
+  "azure.subscriptionId": "[YOUR SUBSCRIPTION ID]",
+
+  "terminal.integrated.defaultProfile.linux": "bash",
+
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "python.defaultInterpreterPath": "/usr/local/bin/python",
+
+  "telemetry.telemetryLevel": "off",
+
+  "files.autoSave": "afterDelay"
+}
