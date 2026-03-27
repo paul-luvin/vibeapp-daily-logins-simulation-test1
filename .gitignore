@@ -1,0 +1,67 @@
+# ============================================================
+# Azure / environment secrets — NEVER commit these
+# ============================================================
+.env.azure
+.env.azure.local
+.env.local
+.env.*.local
+
+# Azure CLI state
+.azure/
+
+# Terraform (not used here, but excluded defensively)
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Azure Functions local settings (contains secrets)
+local.settings.json
+
+# ============================================================
+# Language / runtime artifacts
+# ============================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# ============================================================
+# OS / editor artifacts
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# VS Code (keep .vscode/settings.json but ignore user-specific files)
+.vscode/*.log
+.vscode/launch.json
+
+# JetBrains
+.idea/
+
+# ============================================================
+# Build outputs
+# ============================================================
+*.zip
+*.tar.gz
+dist/
+out/

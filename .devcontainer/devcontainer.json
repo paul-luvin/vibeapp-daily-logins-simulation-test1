@@ -1,0 +1,57 @@
+{
+  "name": "Azure Cloud Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "latest",
+      "installBicep": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "upgradePackages": true
+    }
+  },
+
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y jq curl wget",
+
+  "postCreateCommand": "az version && echo '✅ Codespace ready'",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-azureresourcegroups",
+        "ms-azuretools.vscode-azurefunctions",
+        "ms-vscode.azure-account",
+        "ms-azuretools.vscode-bicep",
+        "ms-python.python",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-node-azure-pack"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  "remoteEnv": {
+    "AZURE_SUBSCRIPTION_ID": "[FILL IN — your Azure subscription ID, e.g. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]",
+    "AZURE_RESOURCE_GROUP": "[FILL IN — your resource group name, e.g. myco-rg-dev]",
+    "AZURE_LOCATION": "[FILL IN — your Azure region, e.g. australiaeast]",
+    "AZURE_SQL_SERVER": "[FILL IN — SQL server hostname without .database.windows.net, e.g. myco-sql-dev]",
+    "AZURE_SQL_POOL": "[FILL IN — elastic pool name, e.g. myco-dev-pool]",
+    "AZURE_COSMOS_ACCOUNT": "[FILL IN — Cosmos DB account name, e.g. myco-cosmos-dev]"
+  },
+
+  "remoteUser": "vscode"
+}
