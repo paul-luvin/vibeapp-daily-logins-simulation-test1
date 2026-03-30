@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "powerbi-modeling-mcp": {
+      "url": "https://api.fabric.microsoft.com/v1/mcp/powerbi",
+      "type": "http"
+    }
+  }
+}
