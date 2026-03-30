@@ -1,0 +1,70 @@
+table DateDim
+	lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b2c3d4e5-f6a7-8901-bcde-f12345678901
+		summarizeBy: none
+		isKey
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c3d4e5f6-a7b8-9012-cdef-123456789012
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: d4e5f6a7-b8c9-0123-defa-234567890123
+		summarizeBy: none
+		sourceColumn: Month
+
+	column MonthName
+		dataType: string
+		lineageTag: e5f6a7b8-c9d0-1234-efab-345678901234
+		summarizeBy: none
+		sourceColumn: MonthName
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: f6a7b8c9-d0e1-2345-fabc-456789012345
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column DayName
+		dataType: string
+		lineageTag: a7b8c9d0-e1f2-3456-abcd-567890123456
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column IsWeekend
+		dataType: boolean
+		lineageTag: b8c9d0e1-f2a3-4567-bcde-678901234567
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	partition DateDim = m
+		mode: import
+		source
+			expression = ```
+				let
+				    StartDate = #date(2024, 1, 1),
+				    EndDate = #date(2026, 12, 31),
+				    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),
+				    TableFromList = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    ChangedType = Table.TransformColumnTypes(TableFromList, {{"Date", type date}}),
+				    AddYear = Table.AddColumn(ChangedType, "Year", each Date.Year([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddYear, "Month", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonth, "MonthName", each Date.MonthName([Date]), type text),
+				    AddDayOfWeek = Table.AddColumn(AddMonthName, "DayOfWeek", each Date.DayOfWeek([Date]), Int64.Type),
+				    AddDayName = Table.AddColumn(AddDayOfWeek, "DayName", each Date.DayOfWeekName([Date]), type text),
+				    AddIsWeekend = Table.AddColumn(AddDayName, "IsWeekend", each Date.DayOfWeek([Date]) >= 5, type logical)
+				in
+				    AddIsWeekend
+				```

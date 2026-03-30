@@ -1,0 +1,8 @@
+expression DailyLoginsWarehouse =
+	```
+	let
+	    Source = Fabric.Warehouse("DailyLoginsWarehouse")
+	in
+	    Source
+	```
+	lineageTag: 12345678-abcd-ef01-2345-6789abcdef01

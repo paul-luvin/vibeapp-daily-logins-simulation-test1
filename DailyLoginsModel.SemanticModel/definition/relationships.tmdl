@@ -1,0 +1,7 @@
+relationship DailyLogins_UserID_to_Users_UserID
+	fromColumn: DailyLogins.UserID
+	toColumn: Users.UserID
+
+relationship DailyLogins_LoginDate_to_DateDim_Date
+	fromColumn: DailyLogins.LoginDate
+	toColumn: DateDim.Date

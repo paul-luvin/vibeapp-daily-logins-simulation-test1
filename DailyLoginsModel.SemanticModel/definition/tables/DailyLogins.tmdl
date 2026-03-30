@@ -1,0 +1,141 @@
+table DailyLogins
+	lineageTag: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+
+	column LoginID
+		dataType: int64
+		formatString: 0
+		lineageTag: bbbbbbbb-cccc-dddd-eeee-ffffffffffff
+		summarizeBy: none
+		isKey
+		sourceColumn: LoginID
+
+	column UserID
+		dataType: int64
+		formatString: 0
+		lineageTag: cccccccc-dddd-eeee-ffff-111111111111
+		summarizeBy: none
+		sourceColumn: UserID
+
+	column LoginDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dddddddd-eeee-ffff-1111-222222222222
+		summarizeBy: none
+		sourceColumn: LoginDate
+
+	column LoginTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: eeeeeeee-ffff-1111-2222-333333333333
+		summarizeBy: none
+		sourceColumn: LoginTime
+
+	column SessionDurationMinutes
+		dataType: double
+		lineageTag: ffffffff-1111-2222-3333-444444444444
+		summarizeBy: sum
+		sourceColumn: SessionDurationMinutes
+
+	column DeviceType
+		dataType: string
+		lineageTag: 11112222-3333-4444-5555-666677778888
+		summarizeBy: none
+		sourceColumn: DeviceType
+
+	column Platform
+		dataType: string
+		lineageTag: 22223333-4444-5555-6666-777788889999
+		summarizeBy: none
+		sourceColumn: Platform
+
+	column LoginSuccess
+		dataType: boolean
+		lineageTag: 33334444-5555-6666-7777-88889999aaaa
+		summarizeBy: none
+		sourceColumn: LoginSuccess
+
+	measure 'Total Logins' = COUNTROWS(DailyLogins)
+		formatString: #,0
+		lineageTag: 44445555-6666-7777-8888-9999aaaabbbb
+
+	measure 'Unique Daily Users' = DISTINCTCOUNT(DailyLogins[UserID])
+		formatString: #,0
+		lineageTag: 55556666-7777-8888-9999-aaaabbbbcccc
+
+	measure 'Avg Session Duration' = AVERAGE(DailyLogins[SessionDurationMinutes])
+		formatString: #,0.0
+		lineageTag: 66667777-8888-9999-aaaa-bbbbccccdddd
+
+	measure 'Login Success Rate' = ```
+			DIVIDE(
+			    COUNTROWS(FILTER(DailyLogins, DailyLogins[LoginSuccess] = TRUE())),
+			    COUNTROWS(DailyLogins),
+			    0
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 77778888-9999-aaaa-bbbb-ccccddddeeee
+
+	measure 'DAU (Daily Active Users)' = ```
+			CALCULATE(
+			    DISTINCTCOUNT(DailyLogins[UserID]),
+			    FILTER(
+			        DailyLogins,
+			        DailyLogins[LoginDate] = MAX(DailyLogins[LoginDate])
+			    )
+			)
+			```
+		formatString: #,0
+		lineageTag: 88889999-aaaa-bbbb-cccc-ddddeeeeffff
+
+	measure 'MAU (Monthly Active Users)' = ```
+			CALCULATE(
+			    DISTINCTCOUNT(DailyLogins[UserID]),
+			    DATESINPERIOD(
+			        DateDim[Date],
+			        MAX(DateDim[Date]),
+			        -1,
+			        MONTH
+			    )
+			)
+			```
+		formatString: #,0
+		lineageTag: 9999aaaa-bbbb-cccc-dddd-eeeeffff1111
+
+	measure 'DAU/MAU Ratio' = ```
+			DIVIDE(
+			    [DAU (Daily Active Users)],
+			    [MAU (Monthly Active Users)],
+			    0
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aaaabbbb-cccc-dddd-eeee-ffff11112222
+
+	measure 'WoW Login Growth %' = ```
+			VAR CurrentWeekLogins =
+			    CALCULATE(
+			        COUNTROWS(DailyLogins),
+			        DATESINPERIOD(DateDim[Date], MAX(DateDim[Date]), -7, DAY)
+			    )
+			VAR PreviousWeekLogins =
+			    CALCULATE(
+			        COUNTROWS(DailyLogins),
+			        DATESINPERIOD(DateDim[Date], MAX(DateDim[Date]) - 7, -7, DAY)
+			    )
+			RETURN
+			    DIVIDE(CurrentWeekLogins - PreviousWeekLogins, PreviousWeekLogins, 0)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bbbbcccc-dddd-eeee-ffff-111122223333
+
+	partition DailyLogins = m
+		mode: import
+		source
+			expression = ```
+				let
+				    Source = Fabric.Warehouse("DailyLoginsWarehouse"),
+				    DailyLogins = Source{[Schema="dbo", Item="DailyLogins"]}[Data]
+				in
+				    DailyLogins
+				```
